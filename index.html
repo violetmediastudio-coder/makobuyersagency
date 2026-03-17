@@ -1526,7 +1526,7 @@
   <!-- ════════ HERO ════════ -->
   <section class="hero">
     <div class="hero-video" aria-hidden="true">
-      <video autoplay muted loop playsinline>
+      <video autoplay muted loop playsinline preload="auto">
         <source src="hero-video.mp4" type="video/mp4" />
       </video>
     </div>
@@ -1996,6 +1996,19 @@
           });
         }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
         document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+      }
+
+      /* ── Mobile video autoplay fallback ── */
+      const heroVid = document.querySelector('.hero-video video');
+      if (heroVid) {
+        const tryPlay = () => {
+          heroVid.muted = true;
+          const p = heroVid.play();
+          if (p && p.catch) p.catch(() => {});
+        };
+        tryPlay();
+        const touchPlay = () => { tryPlay(); document.removeEventListener('touchstart', touchPlay); };
+        document.addEventListener('touchstart', touchPlay, { passive: true });
       }
     });
   </script>
